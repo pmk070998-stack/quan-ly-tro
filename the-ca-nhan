@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thẻ Liên Hệ Cá Nhân - Phan Mạnh Khang</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(56, 189, 248, 0.18), transparent 45%),
+        radial-gradient(circle at 80% 90%, rgba(37, 99, 235, 0.2), transparent 45%),
+        linear-gradient(160deg, #0f172a 0%, #070b14 100%);
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 400px;
+      background: rgba(20, 29, 47, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(125, 211, 252, 0.25);
+      border-radius: 28px;
+      padding: 30px 22px 26px;
+      text-align: center;
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .avatar-wrap {
+      position: relative;
+      width: 94px;
+      height: 94px;
+      margin: 0 auto 14px;
+    }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      font-weight: 800;
+      color: #fff;
+      overflow: hidden;
+      border: 3px solid rgba(56, 189, 248, 0.55);
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.35);
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .name {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      color: #ffffff;
+    }
+
+    .bio {
+      font-size: 13.5px;
+      color: #94a3b8;
+      margin: 6px 0 22px;
+      line-height: 1.45;
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .phone-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-radius: 16px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 600;
+      font-size: 15px;
+      transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn span.sub {
+      font-size: 12px;
+      font-weight: 500;
+      opacity: 0.9;
+    }
+
+    .phone {
+      background: linear-gradient(135deg, #10b981, #047857);
+    }
+
+    .copy-btn {
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(30, 41, 59, 0.95);
+      color: #e2e8f0;
+      border-radius: 16px;
+      padding: 0 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.16s ease, transform 0.16s ease;
+    }
+
+    .copy-btn:hover {
+      background: rgba(51, 65, 85, 0.95);
+    }
+
+    .copy-btn:active {
+      transform: scale(0.96);
+    }
+
+    .facebook {
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    }
+
+    .zalo {
+      background: linear-gradient(135deg, #0ea5e9, #0369a1);
+    }
+
+    .tiktok {
+      background: linear-gradient(135deg, #27272a, #09090b);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .qr-section {
+      padding-top: 20px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.25);
+    }
+
+    .qr-wrap {
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 174px;
+      min-height: 174px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .qr-caption {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 99;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="avatar-wrap">
+      <div class="avatar" id="avatarBox">MK</div>
+    </div>
+
+    <div class="badge">● THẺ LIÊN HỆ CÁ NHÂN</div>
+    <div class="name" id="userName"></div>
+    <div class="bio" id="userBio"></div>
+
+    <div class="links">
+      <div class="phone-row">
+        <a class="btn phone" id="btnPhone" href="#">
+          <span>Gọi điện thoại</span>
+          <span class="sub" id="txtPhone"></span>
+        </a>
+        <button class="copy-btn" id="btnCopyPhone" type="button">Sao chép</button>
+      </div>
+
+      <a class="btn facebook" id="btnFb" href="#" target="_blank" rel="noopener noreferrer">
+        <span>Facebook</span>
+        <span class="sub">Trang cá nhân ↗</span>
+      </a>
+
+      <a class="btn zalo" id="btnZalo" href="#" target="_blank" rel="noopener noreferrer">
+        <span>Zalo</span>
+        <span class="sub">Nhắn tin ngay ↗</span>
+      </a>
+
+      <a class="btn tiktok" id="btnTiktok" href="#" target="_blank" rel="noopener noreferrer" style="display: none;">
+        <span>TikTok</span>
+        <span class="sub">@khang_review_phim ↗</span>
+      </a>
+    </div>
+
+    <div class="qr-section">
+      <div class="qr-wrap" id="qrcode"></div>
+      <div class="qr-caption">Quét mã QR để xem thông tin cá nhân</div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Đã sao chép số điện thoại</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script>
+    const PROFILE = {
+      name: "PHAN MANH KHANG",
+      bio: "Kết nối nhanh qua Điện thoại, Facebook, Zalo & TikTok",
+      avatar: "DÁN_CHUỖI_BASE64_VÀO_ĐÂY",
+      phone: "0775778804",
+      facebook: "https://www.facebook.com/profile.php?id=61589369232905",
+      zalo: "https://zalo.me/0775778804",
+      tiktok: "https://www.tiktok.com/@khang_review_phim",
+      qrLink: ""
+    };
+
+    document.getElementById("userName").textContent = PROFILE.name;
+    document.getElementById("userBio").textContent = PROFILE.bio;
+    document.getElementById("txtPhone").textContent = PROFILE.phone;
+
+    const avatarBox = document.getElementById("avatarBox");
+    if (
+      PROFILE.avatar &&
+      PROFILE.avatar.trim() !== "" &&
+      !PROFILE.avatar.includes("DÁN_CHUỖI_BASE64_VÀO_ĐÂY")
+    ) {
+      const img = document.createElement("img");
+      img.src = PROFILE.avatar.trim();
+      img.alt = "Ảnh đại diện";
+      img.onerror = () => {
+        avatarBox.textContent = "MK";
+      };
+      avatarBox.innerHTML = "";
+      avatarBox.appendChild(img);
+    }
+
+    document.getElementById("btnPhone").href = "tel:" + PROFILE.phone;
+    document.getElementById("btnFb").href = PROFILE.facebook;
+    document.getElementById("btnZalo").href = PROFILE.zalo;
+
+    if (PROFILE.tiktok) {
+      const ttBtn = document.getElementById("btnTiktok");
+      ttBtn.href = PROFILE.tiktok;
+      ttBtn.style.display = "flex";
+    }
+
+    const toast = document.getElementById("toast");
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    document.getElementById("btnCopyPhone").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(PROFILE.phone);
+        showToast("Đã sao chép số " + PROFILE.phone);
+      } catch {
+        const temp = document.createElement("input");
+        temp.value = PROFILE.phone;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+        showToast("Đã sao chép số " + PROFILE.phone);
+      }
+    });
+
+    const qrText =
+      PROFILE.qrLink && PROFILE.qrLink.trim() !== ""
+        ? PROFILE.qrLink.trim()
+        : [
+            "Ho ten: " + PROFILE.name,
+            "SDT: " + PROFILE.phone,
+            "Facebook: " + PROFILE.facebook,
+            "Zalo: " + PROFILE.zalo,
+            PROFILE.tiktok ? "TikTok: " + PROFILE.tiktok : ""
+          ].filter(Boolean).join("\n");
+
+    const qrBox = document.getElementById("qrcode");
+    qrBox.innerHTML = "";
+
+    if (typeof QRCode !== "undefined") {
+      new QRCode(qrBox, {
+        text: qrText,
+        width: 150,
+        height: 150,
+        correctLevel: QRCode.CorrectLevel.M
+      });
+    } else {
+      const img = document.createElement("img");
+      img.src = "https://quickchart.io/qr?size=150&text=" + encodeURIComponent(qrText);
+      img.alt = "Mã QR cá nhân";
+      img.width = 150;
+      img.height = 150;
+      qrBox.appendChild(img);
+    }
+  </script>
+</body>
+</html>
